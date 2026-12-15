@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  departure: one
+  arrival: one
+  datetime: 2026-12-15 13:21:05
+  duration: 1
+
+two:
+  departure: two
+  arrival: two
+  datetime: 2026-12-15 13:21:05
+  duration: 1
