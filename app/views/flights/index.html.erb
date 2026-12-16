@@ -1,0 +1,32 @@
+<%# follow this: https://railscasts.com/episodes/37-simple-search-form/ %>
+<%# 
+    lets first find out if form tag and other _tag fields are valid in Rails 8:
+    https://guides.rubyonrails.org/v8.0/form_helpers.html#using-form-tag-and-form-for:~:text=12.%20Using,in%20some%20codebases.
+%>
+<%# https://www.engineyard.com/blog/using_form_with-vs-form_for-vs-form_tag/ %>
+
+<%# Use this: %>
+<%# https://freedium-mirror.cfd/https://womenwhocode.medium.com/adding-a-basic-search-form-in-rails-91782996c3f0 %>
+
+<%= form_with url: flights_path, method: :get do |f| %>
+    <%= f.label :departure_id %>
+    <%= f.select :departure_id, @airport_options %>
+    <%= f.label :arrival_id %>
+    <%= f.select :arrival_id, @airport_options %>
+    <%= f.label :passager_number %>
+    <%= f.text_field :passager_number %>
+    <%# The date dropdown should only include dates that have existing flights. %>
+    <%# lets learn how to create an datetime field that allows us to filter for that...
+    at the worst of changes I use select %>
+    <%= f.label :datetime %>
+    <%= f.datetime_select "flight" %>
+    <%= f.submit %>
+<% end %>
+
+<ul>
+    <% for project in @projects %>
+        <li>
+            <%= project.departure.code %>
+        </li>
+    <% end %>
+</ul>

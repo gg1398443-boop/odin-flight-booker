@@ -11,4 +11,12 @@ class Flight < ApplicationRecord
       errors.add(:arrival, "can't be equal to departure")
     end
   end
+
+  def self.search(search)
+    if search
+      find(:all, :conditions => ['name LIKE ?', "%#{search}%"])
+    else
+      find(:all)
+    end
+  end
 end
