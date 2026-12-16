@@ -12,11 +12,18 @@ class Flight < ApplicationRecord
     end
   end
 
-  def self.search(search)
-    if search
-      find(:all, :conditions => ['name LIKE ?', "%#{search}%"])
-    else
-      find(:all)
-    end
+  def self.filter(filters)
+    where(
+      filters
+        .map {|column_name, filter| "#{column_name} like #{filter}" }
+        .join(' AND '),
+    )
+  end
+
+  def self.display_duration(duration)
+    seconds = duration
+    minutes = seconds/60
+    hours = minutes/60
+    return "#{hours}h #{minutes - hours*60}m #{seconds - hours*60**2 - (minutes - hours*60)*60}s"
   end
 end

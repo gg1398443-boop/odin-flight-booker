@@ -1,22 +1,35 @@
-<%# Use this: %>
-<%# https://freedium-mirror.cfd/https://womenwhocode.medium.com/adding-a-basic-search-form-in-rails-91782996c3f0 %>
-
-<%# we need to change it to method: get, we will see how later... %>
 <%= simple_form_for :search, url: flights_path, method: "GET" do |f| %> 
-    <%= f.input :departure_id, collection: @airport_options, required: false %>
-    <%= f.input :arrival_id, collection: @airport_options, required: false %>
-    <%= f.input :passager_number, as: :integer, required: false %> <%# see if as: number exists... %>
-
-    <%# it really is a dropdown, because it wasn't, we would create two datetime filters (for start and end) %>
-    <%# and that would be the best approach, but they want a dropdown, so we do it like this... %>
-    <%= f.input :datetime, collection: @datetime_options, required: false %>
+    <%= f.input :departure_id, 
+                collection: @airport_options, 
+                selected: @search_params[:departure_id],
+                required: false %>
+    <%= f.input :arrival_id,
+                collection: @airport_options,
+                selected: @search_params[:arrival_id],
+                required: false %>
+    <%= f.input :passager_number, 
+                as: :integer,
+                input_html: {value: @search_params[:passager_number]},
+                required: false %>
+    <%= f.input :datetime, 
+                collection: @datetime_options,
+                input_html: {value: @search_params[:datetime]},
+                required: false %>
     <%= f.submit %>
 <% end %>
 
 <ul>
     <% for flight in @flights %>
         <li>
-            <%= flight.departure.code %>
+            <%= render flight %>
+            <%= link_to "Book Flight", flights_path(flight) %>
         </li>
     <% end %>
 </ul>
+
+<%# now we have to create the booking form if the flights thing is provided %>
+
+<% if @flight %>
+    <%# name and email... %>
+    <%= @flight %>
+<% end %>

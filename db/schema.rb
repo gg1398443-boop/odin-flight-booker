@@ -10,11 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_132105) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_164853) do
   create_table "airports", force: :cascade do |t|
     t.string "code"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "bookings", force: :cascade do |t|
+    t.integer "passager_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "flight_id", null: false
+    t.index ["flight_id"], name: "index_bookings_on_flight_id"
+    t.index ["passager_id"], name: "index_bookings_on_passager_id"
   end
 
   create_table "flights", force: :cascade do |t|
@@ -27,4 +36,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_132105) do
     t.index ["arrival_id"], name: "index_flights_on_arrival_id"
     t.index ["departure_id"], name: "index_flights_on_departure_id"
   end
+
+  create_table "passagers", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "email"
+    t.string "name"
+  end
+
+  add_foreign_key "bookings", "flights"
+  add_foreign_key "bookings", "passagers"
 end

@@ -38,3 +38,17 @@ Flight.create!(
     datetime: DateTime.new(2026, 12, 19, 9, 0, 0),
     duration: (5 * 60 * 60)
 )
+
+Flight.create!(
+    departure: frc,
+    arrival: eng,
+    datetime: DateTime.new(2026, 12, 19, 9, 0, 0),
+    duration: (5 * 30 * 60)
+)
+
+Flight.create!(
+    departure: frc,
+    arrival: eng,
+    datetime: DateTime.new(2026, 12, 19, 9, 0, 0),
+    duration: (3 * 60 * 60) / 2
+)

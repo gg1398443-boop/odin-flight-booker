@@ -1,0 +1,22 @@
+<div class="flight">
+    <div class="travel-path">
+        <div class="depature">
+            <%= flight.departure.code %>
+        </div>
+        <span class="material-symbols-outlined">
+            arrow_forward
+        </span>
+        <div class="arrival">
+            <%= flight.arrival.code %>
+        </div>
+    </div>
+    <div>
+        <div>
+            <%= flight.datetime %>
+            <span class="material-symbols-outlined">
+                blur_on
+            </span>
+            <%= Flight.display_duration(flight.duration) %>
+        </div>
+    </div>
+</div>
