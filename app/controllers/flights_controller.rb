@@ -23,12 +23,6 @@ class FlightsController < ApplicationController
       @flights = Flight.all
       @search_params = {}
     end
-
-    if params[:format]
-      @flight = Flight.find_by(id: params[:format])
-    end
-    p "PARAMETERS HERE BRO:"
-    p params
   end
 
   private

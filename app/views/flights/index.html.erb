@@ -22,14 +22,11 @@
     <% for flight in @flights %>
         <li>
             <%= render flight %>
-            <%= link_to "Book Flight", flights_path(flight) %>
+            <%= simple_form_for :booking, url: new_booking_path, method: "GET" do |f|%>
+                <%= f.input :flight_id, as: :hidden %>
+                <%= f.input :passager_count %>
+                <%= f.submit "Book Flight" %>
+            <% end %>
         </li>
     <% end %>
 </ul>
-
-<%# now we have to create the booking form if the flights thing is provided %>
-
-<% if @flight %>
-    <%# name and email... %>
-    <%= @flight %>
-<% end %>

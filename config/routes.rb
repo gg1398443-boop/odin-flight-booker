@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :bookings, only: %i[new create destroy]
   resources :flights, only: :index
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

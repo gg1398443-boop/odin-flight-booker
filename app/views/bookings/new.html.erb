@@ -1,0 +1,10 @@
+<%# we need to go here with the passager count and flight id parameters, so another form %>
+
+<%= simple_form_for @booking do |f| %>
+    <%= f.simple_fields_for @booking.passager do |passager_form| %>
+        <%= passager_form.input :email_address, as: :email %>
+        <%= passager_form.input :name %>
+    <% end %>
+
+    <%= f.button :submit %>
+<% end %>
